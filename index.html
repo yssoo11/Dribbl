@@ -933,6 +933,10 @@ nav .ball:before{background:radial-gradient(circle at -30% 50%,transparent 59.4%
 nav .ballbtn.on .ball{box-shadow:0 0 0 4px #0c0d12,0 0 0 5px rgba(255,255,255,.42),0 10px 22px rgba(0,0,0,.55),inset 0 -7px 12px rgba(0,0,0,.28),inset 0 2px 3px rgba(255,255,255,.22)}
 nav .ballbtn .lbl{font-weight:500;font-size:10px;letter-spacing:.16em;color:rgba(255,255,255,.85)}
 nav .ballbtn.on .lbl{color:#fff}
+
+/* v12: header background runs edge to edge */
+header,html.gxon header{background:none!important}
+header::before{content:'';position:absolute;top:0;bottom:0;left:calc(50% - 50vw);right:calc(50% - 50vw);z-index:-1;pointer-events:none;background:linear-gradient(#090a0e 70%,rgba(9,10,14,0))}
 </style>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
