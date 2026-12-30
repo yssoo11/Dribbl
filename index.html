@@ -2350,6 +2350,7 @@ addEventListener('hashchange',()=>{const h=location.hash.slice(1);if(TABS.includ
 load();const h0=location.hash.slice(1);if(TABS.includes(h0))tab=h0;render();if(!S.guided)guide();else if(!S.favAsked)setTimeout(()=>pickTeams(true),400);
 }
 </script>
+<style>#pwaHint[hidden],#pwaGo[hidden]{display:none!important}</style>
 <div id="pwaHint" hidden style="position:fixed;left:12px;right:12px;bottom:calc(96px + env(safe-area-inset-bottom));z-index:9999;
 display:flex;gap:12px;align-items:center;padding:12px 14px;border-radius:16px;font:500 14px/1.4 Inter,system-ui,sans-serif;color:#e8eaf0;
 background:rgba(22,24,32,.78);border:1px solid rgba(255,255,255,.1);-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px)">
@@ -2360,7 +2361,7 @@ background:rgba(22,24,32,.78);border:1px solid rgba(255,255,255,.1);-webkit-back
 <script>{
 if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
 const box=document.getElementById('pwaHint'),go=document.getElementById('pwaGo');
-const standalone=matchMedia('(display-mode: standalone)').matches||navigator.standalone;
+const standalone=['standalone','fullscreen','minimal-ui'].some(m=>matchMedia('(display-mode: '+m+')').matches)||navigator.standalone===true;
 let seen=false;try{seen=localStorage.getItem('pwaHintOff')==='1'}catch(e){}
 const ios=/iphone|ipad|ipod/i.test(navigator.userAgent)&&!/crios|fxios/i.test(navigator.userAgent);
 let ask=null;
