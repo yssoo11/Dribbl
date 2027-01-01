@@ -1,5 +1,5 @@
 // Dribbl offline support. BUILD is replaced on every site build so phones pick up new versions.
-const BUILD='20270101024004';
+const BUILD='20270101034002';
 const SHELL=['./','index.html','players.js','photos.js','teams.js','news.js','feed.js','talk.js',
   'players/pidx.js','players/cidx.js','players/games.js','players/fc.js',
   'manifest.webmanifest','icon-192.png','icon-512.png','apple-touch-icon.png'];
